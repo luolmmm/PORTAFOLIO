@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio — Diseño Gráfico & Web</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --lila-bg: #f4effa;
+      --lila-card: #ece2f8;
+      --lila-soft: #d9c5f2;
+      --lila-accent: #9b6fd6;
+      --lila-deep: #5e3b8c;
+      --ink: #241733;
+      --ink-muted: #5a4670;
+      --border: #241733;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--lila-bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.55;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Navegación */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 3.5rem;
+    }
+
+    .logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    nav a:hover {
+      border-bottom-color: var(--lila-deep);
+    }
+
+    /* Hero */
+    .hero {
+      margin-bottom: 4.5rem;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--lila-soft);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.75rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      line-height: 1.05;
+      font-weight: 400;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--lila-deep);
+    }
+
+    .hero p {
+      max-width: 580px;
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Secciones */
+    section {
+      margin-bottom: 4.5rem;
+    }
+
+    .section-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      opacity: 0.35;
+    }
+
+    /* Habilidades */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-box {
+      background: var(--lila-card);
+      border: 1.5px solid var(--border);
+      padding: 1.75rem;
+      box-shadow: 4px 4px 0 var(--lila-soft);
+    }
+
+    .skill-box h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+    }
+
+    .skill-box ul {
+      list-style: none;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .skill-box li {
+      padding: 0.3rem 0;
+      border-bottom: 1px dashed rgba(36, 23, 51, 0.18);
+    }
+
+    .skill-box li:last-child {
+      border-bottom: none;
+    }
+
+    /* Proyectos */
+    .filters {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 0.4rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--lila-soft);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: #faf7fd;
+      border: 1.5px solid var(--border);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease;
+    }
+
+    .project-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--lila-accent);
+    }
+
+    .project-type {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--lila-deep);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+
+    .project-tools {
+      font-size: 0.8rem;
+      color: var(--ink);
+      opacity: 0.75;
+    }
+
+    /* Contacto */
+    .contact-box {
+      background: var(--lila-soft);
+      border: 1.5px solid var(--border);
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .contact-box p {
+      max-width: 480px;
+      color: var(--ink);
+    }
+
+    .btn-mail {
+      background: var(--ink);
+      color: var(--lila-bg);
+      text-decoration: none;
+      padding: 0.75rem 1.4rem;
+      font-size: 0.9rem;
+      border: 1.5px solid var(--ink);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-mail:hover {
+      background: var(--lila-deep);
+      border-color: var(--lila-deep);
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(36, 23, 51, 0.25);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">MARGEN</div>
+      <nav>
+        <a href="#habilidades">Qué hago</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="tag">Diseño Gráfico &amp; Diseño Web</span>
+      <h1>Diseño piezas visuales y <em>sitios web</em> con criterio propio.</h1>
+      <p>
+        Trabajo entre el diseño gráfico y el desarrollo web front-end: desde identidad visual,
+        piezas editoriales y papelería hasta páginas web estáticas rápidas, claras y adaptables.
+      </p>
+    </section>
+
+    <section id="habilidades">
+      <h2 class="section-title">Qué hago</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Diseño Gráfico</h3>
+          <ul>
+            <li>Identidad visual y sistemas de marca</li>
+            <li>Diseño editorial, catálogos y maquetación</li>
+            <li>Piezas para redes sociales y cartelería</li>
+            <li>Papelería, empaques y preparación para imprenta</li>
+          </ul>
+        </div>
+        <div class="skill-box">
+          <h3>Diseño Web</h3>
+          <ul>
+            <li>Maquetación en HTML5, CSS3 y JavaScript</li>
+            <li>Diseño responsive (móvil y escritorio)</li>
+            <li>Landing pages, portafolios y sitios estáticos</li>
+            <li>Optimización visual, tipografía y jerarquía</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <h2 class="section-title">Proyectos</h2>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="grafico">Diseño Gráfico</button>
+        <button class="filter-btn" data-filter="web">Diseño Web</button>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card" data-category="grafico">
+          <div>
+            <div class="project-type">Diseño Gráfico</div>
+            <h4>Identidad &amp; Papelería</h4>
+            <p>Sistema visual completo con paleta cromática, tipografía, tarjetas y piezas listas para impresión.</p>
+          </div>
+          <div class="project-tools">Canva · Photopea</div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <div>
+            <div class="project-type">Diseño Web</div>
+            <h4>Sitio Editorial Estático</h4>
+            <p>Página web ligera de una sola vista con estructura clara, grilla adaptable y carga rápida.</p>
+          </div>
+          <div class="project-tools">HTML · CSS · JS</div>
+        </article>
+
+        <article class="project-card" data-category="grafico">
+          <div>
+            <div class="project-type">Diseño Gráfico</div>
+            <h4>Catálogo &amp; Maquetación</h4>
+            <p>Organización de contenido, retícula limpia y jerarquía tipográfica para formato digital e impreso.</p>
+          </div>
+          <div class="project-tools">Maquetación · Preprensa</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="contact-box">
+        <div>
+          <h3 style="font-family: 'Instrument Serif', serif; font-size: 1.7rem; font-weight: 400; margin-bottom: 0.4rem;">¿Trabajamos juntos?</h3>
+          <p>Escribime para consultar por identidad visual, piezas gráficas o el diseño de tu página web.</p>
+        </div>
+        <a class="btn-mail" href="mailto:tuemail@ejemplo.com">Enviar correo</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 — Portafolio de Diseño Gráfico &amp; Web</span>
+      <span>Hecho a mano con HTML &amp; CSS</span>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.style.display = match ? 'flex' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
